@@ -1,0 +1,44 @@
+﻿{% extends 'base.html' %}
+{% block title %}Driver Dashboard{% endblock %}
+{% block content %}
+<div class="page-title d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div>
+    <h4 class="mb-1">Driver Dashboard</h4>
+    <p class="text-muted mb-0">View approval status and keep your profile updated.</p>
+  </div>
+  <img src="{{ url_for('static', filename='img/qride-logo.png') }}" alt="QRide logo" class="auth-logo">
+</div>
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card card-soft h-100">
+      <div class="card-body">
+        <h5>Status</h5>
+        <span class="badge status-{{ driver.status|lower }}">{{ driver.status }}</span>
+        <hr>
+        {% if driver.status == 'Active' and driver.qr_filename %}
+          <img src="{{ url_for('static', filename='qr_codes/' + driver.qr_filename) }}" class="img-fluid rounded mb-2" alt="Driver QR">
+          <a class="btn btn-outline-primary w-100" href="{{ url_for('static', filename='qr_codes/' + driver.qr_filename) }}" download>Download QR</a>
+        {% elif driver.status == 'Pending' %}
+          <p class="text-muted mb-0">Awaiting admin approval before QR generation.</p>
+        {% else %}
+          <p class="text-muted mb-0">QR disabled while not active.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card card-soft">
+      <div class="card-body">
+        <h5 class="mb-3">Update Profile</h5>
+        <form method="post" class="row g-3">
+          <div class="col-md-6"><label class="form-label">Name</label><input name="name" value="{{ driver.name }}" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Contact Number</label><input name="contact_number" value="{{ driver.contact_number }}" class="form-control" required></div>
+          <div class="col-12"><label class="form-label">Address</label><input name="address" value="{{ driver.address }}" class="form-control" required></div>
+          <div class="col-12"><label class="form-label">New Password (optional)</label><input type="password" name="password" class="form-control"></div>
+          <div class="col-12 d-grid"><button class="btn btn-primary">Save Changes</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

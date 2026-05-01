@@ -1,0 +1,45 @@
+﻿{% extends 'base.html' %}
+{% block title %}Home - QRide Driver System{% endblock %}
+{% block content %}
+<section class="hero-card p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <h1 class="display-6 fw-bold mb-3">Offline QR-Based Driver Verification</h1>
+      <p class="lead text-muted mb-4">Secure role-based access for Admin and Drivers, plus instant public verification through camera QR scanning.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('main.driver_register') }}" class="btn btn-primary btn-lg">Driver Register</a>
+        <a href="{{ url_for('main.scanner_page') }}" class="btn btn-outline-primary btn-lg">Open Scanner</a>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="stats-card p-3 text-center">
+        <img src="{{ url_for('static', filename='img/qride-logo.png') }}" alt="QRide Driver System logo" class="hero-logo mb-3">
+        <h6 class="mb-3">Quick Access</h6>
+        <a class="btn btn-sm btn-dark w-100 mb-2" href="{{ url_for('main.driver_login') }}">Driver Login</a>
+        <a class="btn btn-sm btn-secondary w-100" href="{{ url_for('main.admin_login') }}">Admin Login</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="glass-card h-100 p-3">
+      <h5><i class="bi bi-shield-check"></i> Admin Control</h5>
+      <p class="mb-0 text-muted">Approve, reject, edit, delete, and monitor all drivers with status filters and search.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="glass-card h-100 p-3">
+      <h5><i class="bi bi-person-badge"></i> Driver Portal</h5>
+      <p class="mb-0 text-muted">Drivers register and manage profile while waiting for admin approval.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="glass-card h-100 p-3">
+      <h5><i class="bi bi-qr-code-scan"></i> Public Scanner</h5>
+      <p class="mb-0 text-muted">Anyone can scan QR codes and instantly verify active authorized drivers.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

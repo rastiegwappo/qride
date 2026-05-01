@@ -1,0 +1,18 @@
+﻿{% extends 'base.html' %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="card card-soft mx-auto" style="max-width: 520px;">
+  <div class="card-body p-4">
+    <div class="text-center mb-3">
+      <img src="{{ url_for('static', filename='img/qride-logo.png') }}" alt="QRide logo" class="auth-logo mb-2">
+    </div>
+    <h3 class="mb-3">Admin Login</h3>
+    <form method="post" class="row g-3">
+      <div class="col-12"><label class="form-label">Username</label><input name="username" class="form-control" required></div>
+      <div class="col-12"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>
+      <div class="col-12 d-grid"><button class="btn btn-dark">Login</button></div>
+    </form>
+    <small class="text-muted d-block mt-3">Default admin: <code>admin / admin123</code></small>
+  </div>
+</div>
+{% endblock %}

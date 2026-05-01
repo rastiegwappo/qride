@@ -1,0 +1,21 @@
+﻿{% extends 'base.html' %}
+{% block title %}Edit Driver{% endblock %}
+{% block content %}
+<div class="card card-soft mx-auto" style="max-width: 780px;">
+  <div class="card-body p-4">
+    <h4 class="mb-3">Edit Driver</h4>
+    <form method="post" class="row g-3">
+      <div class="col-md-6"><label class="form-label">Name</label><input name="name" value="{{ driver.name }}" class="form-control" required></div>
+      <div class="col-md-6"><label class="form-label">License Number</label><input name="license_number" value="{{ driver.license_number }}" class="form-control" required></div>
+      <div class="col-md-6"><label class="form-label">Contact Number</label><input name="contact_number" value="{{ driver.contact_number }}" class="form-control" required></div>
+      <div class="col-md-6"><label class="form-label">Username</label><input name="username" value="{{ driver.username }}" class="form-control" required></div>
+      <div class="col-12"><label class="form-label">Address</label><input name="address" value="{{ driver.address }}" class="form-control" required></div>
+      <div class="col-12"><label class="form-label">Reset Password (optional)</label><input type="password" name="password" class="form-control"></div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">Save</button>
+        <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

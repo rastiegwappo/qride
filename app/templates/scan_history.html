@@ -1,0 +1,25 @@
+﻿{% extends 'base.html' %}
+{% block title %}Scan History{% endblock %}
+{% block content %}
+<div class="card card-soft">
+  <div class="card-body border-bottom"><h4 class="mb-0">Recent Scan History</h4></div>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Time</th><th>Driver</th><th>License</th><th>Result</th><th>Scanner IP</th></tr></thead>
+      <tbody>
+      {% for log in logs %}
+        <tr>
+          <td>{{ log.scanned_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td>{{ log.driver.name }}</td>
+          <td>{{ log.driver.license_number }}</td>
+          <td><span class="badge {% if log.result == 'Authorized' %}bg-success{% else %}bg-danger{% endif %}">{{ log.result }}</span></td>
+          <td>{{ log.scanner_ip or 'Unknown' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="text-center py-4 text-muted">No scan records yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
